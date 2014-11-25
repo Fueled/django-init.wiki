@@ -24,7 +24,7 @@ What we'll do is set up a separate AWS user, with the necessary permissions to r
 * Go to the bucket properties in the [S3 management console][3].
 * Add a bucket policy that looks like this, but change "BUCKET-NAME" to the bucket name, and "USER-ARN" to your new user's ARN. The first statement makes the contents publicly readable (so you can serve the files on the web), and the second grants full access to the bucket and its contents to the specified user::
 
-        {
+    {
         "Statement": [
             {
               "Sid":"PublicReadForGetBucketObjects",
@@ -55,16 +55,16 @@ What we'll do is set up a separate AWS user, with the necessary permissions to r
 
 * If you need to add limited permissions for another user to do things with this bucket, you can add more statements. For example, if you want another user to be able to copy all the content from this bucket to another bucket:
 
-            {
-            "Action": "s3:ListBucket",
-            "Effect": "Allow",
-            "Resource": "arn:aws:s3:::BUCKET-NAME",
-            "Principal": {
-                "AWS": [
-                    "USER-ARN"
-                ]
-            }
+    {
+        "Action": "s3:ListBucket",
+        "Effect": "Allow",
+        "Resource": "arn:aws:s3:::BUCKET-NAME",
+        "Principal": {
+            "AWS": [
+                "USER-ARN"
+            ]
         }
+    }
 
 
 That will let the user list the objects in the bucket. The bucket was already publicly readable, but not listable, so adding this permission will let the user sync from this bucket to another one where the user has full permissions.
@@ -82,8 +82,8 @@ Before continuing, you should be familiar with [managing static files][4], [the 
 Also, your templates should never hard-code the URL path of your static files. Use the [static tag][7] instead:
 
 
-          {% load static from staticfiles %}
-          <img src="{% static 'images/rooster.png' %}">
+      {% load static from staticfiles %}
+      <img src="{% static 'images/rooster.png' %}">
 
 
 That will use whatever the appropriate method is to figure out the right URL for your static files.
@@ -112,25 +112,25 @@ But you still need to get your files onto S3, and keep them up to date. You coul
 To start, install two Python packages: [django-storages][8] (yes, that's "storages" with an "S" on the end), and [boto][9]:
 
 
-        $ pip install django-storages boto
+    $ pip install django-storages boto
 
 
 Add `'storages'` to `INSTALLED_APPS`:
 
 
-        INSTALLED_APPS = (
-              ...,
-              'storages',
-         )
+    INSTALLED_APPS = (
+          ...,
+          'storages',
+     )
 
 
 If you want (optional), add this to your common settings:
 
 
-        AWS_HEADERS = {  # see http://developer.yahoo.com/performance/rules.html#expires
-            'Expires': 'Thu, 31 Dec 2099 20:00:00 GMT',
-            'Cache-Control': 'max-age=94608000',
-        }
+    AWS_HEADERS = {  # see http://developer.yahoo.com/performance/rules.html#expires
+        'Expires': 'Thu, 31 Dec 2099 20:00:00 GMT',
+        'Cache-Control': 'max-age=94608000',
+    }
 
 
 That will tell boto that when it uploads files to S3, it should set properties on them so that when S3 serves them, it'll include those HTTP headers in the response. Those HTTP headers in turn will tell browsers that they can cache these files for a very long time.
@@ -138,23 +138,23 @@ That will tell boto that when it uploads files to S3, it should set properties o
 Now, add this to your settings, changing the first three values as appropriate:
 
 
-        AWS_STORAGE_BUCKET_NAME = 'BUCKET_NAME'
-        AWS_ACCESS_KEY_ID = 'xxxxxxxxxxxxxxxxxxxx'
-        AWS_SECRET_ACCESS_KEY = 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy'
+    AWS_STORAGE_BUCKET_NAME = 'BUCKET_NAME'
+    AWS_ACCESS_KEY_ID = 'xxxxxxxxxxxxxxxxxxxx'
+    AWS_SECRET_ACCESS_KEY = 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy'
 
-        # Tell django-storages that when coming up with the URL for an item in S3 storage, keep
-        # it simple - just use this domain plus the path. (If this isn't set, things get complicated).
-        # This controls how the `static` template tag from `staticfiles` gets expanded, if you're using it.
-        # We also use it in the next setting.
-        AWS_S3_CUSTOM_DOMAIN = '%s.s3.amazonaws.com' % AWS_STORAGE_BUCKET_NAME
+    # Tell django-storages that when coming up with the URL for an item in S3 storage, keep
+    # it simple - just use this domain plus the path. (If this isn't set, things get complicated).
+    # This controls how the `static` template tag from `staticfiles` gets expanded, if you're using it.
+    # We also use it in the next setting.
+    AWS_S3_CUSTOM_DOMAIN = '%s.s3.amazonaws.com' % AWS_STORAGE_BUCKET_NAME
 
-        # This is used by the `static` template tag from `static`, if you're using that. Or if anything else
-        # refers directly to STATIC_URL. So it's safest to always set it.
-        STATIC_URL = "https://%s/" % AWS_S3_CUSTOM_DOMAIN
+    # This is used by the `static` template tag from `static`, if you're using that. Or if anything else
+    # refers directly to STATIC_URL. So it's safest to always set it.
+    STATIC_URL = "https://%s/" % AWS_S3_CUSTOM_DOMAIN
 
-        # Tell the staticfiles app to use S3Boto storage when writing the collected static files (when
-        # you run `collectstatic`).
-        STATICFILES_STORAGE = 'storages.backends.s3boto.S3BotoStorage'
+    # Tell the staticfiles app to use S3Boto storage when writing the collected static files (when
+    # you run `collectstatic`).
+    STATICFILES_STORAGE = 'storages.backends.s3boto.S3BotoStorage'
 
 
 Only the first three lines should need to be changed for now.
@@ -166,14 +166,14 @@ One more thing you need to set up is [CORS][10]. CORS defines a way for client w
 Go to your S3 bucket properties, and under "Permissions", click on "Add CORS Configuration". Paste this in:
 
 
-        <corsconfiguration>
-            <corsrule>
-                <allowedorigin>*</allowedorigin>
-                <allowedmethod>GET</allowedmethod>
-                <maxageseconds>3000</maxageseconds>
-                <allowedheader>Authorization</allowedheader>
-            </corsrule>
-        </corsconfiguration>
+    <corsconfiguration>
+        <corsrule>
+            <allowedorigin>*</allowedorigin>
+            <allowedmethod>GET</allowedmethod>
+            <maxageseconds>3000</maxageseconds>
+            <allowedheader>Authorization</allowedheader>
+        </corsrule>
+    </corsconfiguration>
 
 
 I won't bother to explain this, since there are plenty of explanations on the web that you can Google for. The tricky part is knowing you need to add CORS in the first place.
@@ -183,7 +183,7 @@ I won't bother to explain this, since there are plenty of explanations on the we
 With this all set up, you should be able to upload your static files to S3 using collectstatic:
 
 
-        python manage.py collectstatic
+    python manage.py collectstatic  
 
 
 If you see any errors, double-check all the steps above.
@@ -199,7 +199,7 @@ Media files are typically managed using `FileField` and `ImageField` fields on m
 For example, if `user.avatar` is an `ImageField` on your user model, then
 
 
-        <img src="">
+    <img src="">
 
 
 would embed the user's avatar image in the web page.
