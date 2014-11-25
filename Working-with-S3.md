@@ -24,47 +24,47 @@ What we'll do is set up a separate AWS user, with the necessary permissions to r
 * Go to the bucket properties in the [S3 management console][3].
 * Add a bucket policy that looks like this, but change "BUCKET-NAME" to the bucket name, and "USER-ARN" to your new user's ARN. The first statement makes the contents publicly readable (so you can serve the files on the web), and the second grants full access to the bucket and its contents to the specified user::
 
-    {
-        "Statement": [
-            {
-              "Sid":"PublicReadForGetBucketObjects",
-              "Effect":"Allow",
-              "Principal": {
-                    "AWS": "*"
-                 },
-              "Action":["s3:GetObject"],
-              "Resource":["arn:aws:s3:::BUCKET-NAME/*"
-              ]
-            },
-            {
-                "Action": "s3:*",
-                "Effect": "Allow",
-                "Resource": [
-                    "arn:aws:s3:::BUCKET-NAME",
-                    "arn:aws:s3:::BUCKET-NAME/*"
-                ],
-                "Principal": {
-                    "AWS": [
-                        "USER-ARN"
-                    ]
+        {
+            "Statement": [
+                {
+                  "Sid":"PublicReadForGetBucketObjects",
+                  "Effect":"Allow",
+                  "Principal": {
+                        "AWS": "*"
+                     },
+                  "Action":["s3:GetObject"],
+                  "Resource":["arn:aws:s3:::BUCKET-NAME/*"
+                  ]
+                },
+                {
+                    "Action": "s3:*",
+                    "Effect": "Allow",
+                    "Resource": [
+                        "arn:aws:s3:::BUCKET-NAME",
+                        "arn:aws:s3:::BUCKET-NAME/*"
+                    ],
+                    "Principal": {
+                        "AWS": [
+                            "USER-ARN"
+                        ]
+                    }
                 }
-            }
-        ]
-    }
+            ]
+        }
 
 
 * If you need to add limited permissions for another user to do things with this bucket, you can add more statements. For example, if you want another user to be able to copy all the content from this bucket to another bucket:
 
-    {
-        "Action": "s3:ListBucket",
-        "Effect": "Allow",
-        "Resource": "arn:aws:s3:::BUCKET-NAME",
-        "Principal": {
-            "AWS": [
-                "USER-ARN"
-            ]
+        {
+            "Action": "s3:ListBucket",
+            "Effect": "Allow",
+            "Resource": "arn:aws:s3:::BUCKET-NAME",
+            "Principal": {
+                "AWS": [
+                    "USER-ARN"
+                ]
+            }
         }
-    }
 
 
 That will let the user list the objects in the bucket. The bucket was already publicly readable, but not listable, so adding this permission will let the user sync from this bucket to another one where the user has full permissions.
@@ -82,8 +82,8 @@ Before continuing, you should be familiar with [managing static files][4], [the 
 Also, your templates should never hard-code the URL path of your static files. Use the [static tag][7] instead:
 
 
-      {% load static from staticfiles %}
-      <img src="{% static 'images/rooster.png' %}">
+    {% load static from staticfiles %}
+    <img src="{% static 'images/rooster.png' %}">
 
 
 That will use whatever the appropriate method is to figure out the right URL for your static files.
@@ -209,14 +209,14 @@ By default, when a file is uploaded using a `FileField` or `ImageField`, it is s
 An example might help. Suppose we have these settings:
 
 
-        MEDIA_ROOT = '/var/media/'
-        MEDIA_URL = 'http://media.example.com/'
+    MEDIA_ROOT = '/var/media/'
+    MEDIA_URL = 'http://media.example.com/'
 
 
 and this is part of our user model:
 
 
-        avatar = models.ImageField(upload_to='avatars')
+    avatar = models.ImageField(upload_to='avatars')
 
 
 When a user uploads an avatar image, it might be saved as `/var/media/avatars/12345.png`. Then `<img src="">` would expand to `<img src="http://media.example.com/avatars/12345.png">`.
@@ -230,9 +230,9 @@ Another advantage of using S3 for media files is if you scale up by adding more 
 Ideally, we'd be able to start putting new media files on S3 just by adding this to our settings:
 
 
-        # DO NOT DO THIS!
-        MEDIA_URL = "https://%s/" % AWS_S3_CUSTOM_DOMAIN
-        DEFAULT_FILE_STORAGE = 'storages.backends.s3boto.S3BotoStorage'
+    # DO NOT DO THIS!
+    MEDIA_URL = "https://%s/" % AWS_S3_CUSTOM_DOMAIN
+    DEFAULT_FILE_STORAGE = 'storages.backends.s3boto.S3BotoStorage'
 
 
 Adding those settings would indeed tell Django to save uploaded files to our S3 bucket, and use our S3 URL to link to them.
@@ -244,20 +244,20 @@ What we want to do is either enforce storing our static files and media files in
 In order for our `STATICFILES_STORAGE` to have different settings from our `DEFAULT_FILE_STORAGE`, they need to use two different storage classes; there's no way to configure anything more fine-grained. So, we'll start by creating a custom storage class for our static file storage, by subclassing S3BotoStorage. We'll also define a new setting, so we don't have to hard-code the path in our Python code:
 
 
-        # custom_storages.py
-        from django.conf import settings
-        from storages.backends.s3boto import S3BotoStorage
+    # custom_storages.py
+    from django.conf import settings
+    from storages.backends.s3boto import S3BotoStorage
 
-        class StaticStorage(S3BotoStorage):
-            location = settings.STATICFILES_LOCATION
+    class StaticStorage(S3BotoStorage):
+        location = settings.STATICFILES_LOCATION
 
 
 Then in our settings:
 
 
-        STATICFILES_LOCATION = 'static'
-        STATICFILES_STORAGE = 'custom_storages.StaticStorage'
-        STATIC_URL = "https://%s/%s/" % (AWS_S3_CUSTOM_DOMAIN, STATICFILES_LOCATION)
+    STATICFILES_LOCATION = 'static'
+    STATICFILES_STORAGE = 'custom_storages.StaticStorage'
+    STATIC_URL = "https://%s/%s/" % (AWS_S3_CUSTOM_DOMAIN, STATICFILES_LOCATION)
 
 
 Giving our class a `location` attribute of `'static'` will put all our files into paths on S3 starting with `'static/'`.
@@ -267,16 +267,16 @@ You should be able to run `collectstatic` again, restart your site, and now all 
 We can do something very similar now for media files, adding another storage class:
 
 
-        class MediaStorage(S3BotoStorage):
-            location = settings.MEDIAFILES_LOCATION
+    class MediaStorage(S3BotoStorage):
+        location = settings.MEDIAFILES_LOCATION
 
 
 and in settings:
 
 
-        MEDIAFILES_LOCATION = 'media'
-        MEDIA_URL = "https://%s/%s/" % (AWS_S3_CUSTOM_DOMAIN, MEDIAFILES_LOCATION)
-        DEFAULT_FILE_STORAGE = 'custom_storages.MediaStorage'
+    MEDIAFILES_LOCATION = 'media'
+    MEDIA_URL = "https://%s/%s/" % (AWS_S3_CUSTOM_DOMAIN, MEDIAFILES_LOCATION)
+    DEFAULT_FILE_STORAGE = 'custom_storages.MediaStorage'
 
 
 Now when a user uploads their avatar, it should go into '/media/' in our S3 bucket. When we display the image on a page, the image URL will include '/media/'.
