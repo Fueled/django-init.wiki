@@ -2,11 +2,7 @@
 
 Let's take a look at some of the libraries/modules it uses other than the Django [Current version being 1.8.2]. 
 
-- WhiteNoise : White-Noise allows your web app to serve its own static files, making it a self-contained unit that can be deployed anywhere without relying on nginx, Amazon S3 or any other external service. (Especially useful on Heroku, OpenShift and other PaaS providers.)
-
-It’s designed to work nicely with a CDN for high-traffic sites so you don’t have to sacrifice performance to benefit from simplicity.
-
-WhiteNoise works with any WSGI-compatible app but has some special auto-configuration features for Django.  	
+- WhiteNoise : White-Noise allows your web app to serve its own static files, making it a self-contained unit that can be deployed anywhere without relying on nginx, Amazon S3 or any other external service. (Especially useful on Heroku, OpenShift and other PaaS providers.) It’s designed to work nicely with a CDN for high-traffic sites so you don’t have to sacrifice performance to benefit from simplicity. WhiteNoise works with any WSGI-compatible app but has some special auto-configuration features for Django.  	
 
 - Werkzeug : Werkzeug is a simple collection of various utilities for WSGI applications. It includes a debugger, fully featured request and response objects, HTTP utilities to handle entity tags, cache control headers, HTTP dates, cookie handling, file uploads, a powerful URL routing system. 
 
