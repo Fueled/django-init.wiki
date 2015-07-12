@@ -1,0 +1,1 @@
+Step-by-step guide to setup celery in Django: https://realpython.com/blog/python/asynchronous-tasks-with-django-and-celery/
