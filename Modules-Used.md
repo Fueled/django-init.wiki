@@ -63,6 +63,13 @@ Some of the modules that are used in Testing are as follows :
 - bumpversion : A small command line tool to simplify releasing software by updating all version strings in your source code by the correct increment. Also creates commits and tags, version formats are highly configurable
 works without any VCS, but happily reads tag information from and writes commits and tags to Git and Mercurial if available and just handles text files, so it’s not specific to any programming language. 
 
+##Production Utilities 
+
+- Boto : [https://boto.readthedocs.org/en/latest/getting_started.html] In one line it's a "Python Interface to AWS"
+- Gevent : Gevent is a coroutine -based Python networking library that uses greenlet to provide a high-level synchronous API. 
+- hiredis : Hiredis is a C client library for the Redis database. 
+- Gunicorn : Gunicorn 'Green Unicorn' is a Python WSGI HTTP Server for UNIX.
+
 
 
 That's All Folks 
