@@ -1,5 +1,7 @@
 This is a modified version of article originally published [here](http://www.caktusgroup.com/blog/2014/11/10/Using-Amazon-S3-to-store-your-Django-sites-static-and-media-files/ "Permalink to Using Amazon S3 to Store your Django Site's Static and Media Files")
 
+> **NOTE:** Use can use this python script to create a bucket with proper IAM user https://gist.github.com/theskumar/e349eea100f73c7f1dc5dfba324429de
+
 # Using Amazon S3 to Store your Django Site's Static and Media Files
 
 Storing your Django site's static and media files on Amazon S3, instead of serving them yourself, can make your site perform better.
