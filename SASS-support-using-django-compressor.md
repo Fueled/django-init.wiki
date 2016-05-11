@@ -122,3 +122,15 @@ Run the following to be able to
 heroku buildpacks:set heroku/python --app=<heroku-app-name>
 heroku buildpacks:add --index 1 heroku/nodejs --app=<heroku-app-name>
 ```
+
+## Caveats
+
+Installing autoprefixer binary on travis CI might fail due to older version of python. You can fix that by not using autofixer in the css compiler. Add the following to `setttings/testing.py`
+
+```
+# Do this here, so that test are run without `postcss` as a requirement.
+# travis ci run with node 0.10.0 which is incompatible with the version
+# postcss required.
+# This causes the autoprefixer to not run on the complied css.
+COMPRESS_CSS_FILTERS.remove('django_compressor_autoprefixer.AutoprefixerFilter')
+```
