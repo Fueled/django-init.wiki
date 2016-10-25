@@ -167,15 +167,15 @@ One more thing you need to set up is [CORS][10]. CORS defines a way for client w
 
 Go to your S3 bucket properties, and under "Permissions", click on "Add CORS Configuration". Paste this in:
 
-
-    <corsconfiguration>
-        <corsrule>
-            <allowedorigin>*</allowedorigin>
-            <allowedmethod>GET</allowedmethod>
-            <maxageseconds>3000</maxageseconds>
-            <allowedheader>Authorization</allowedheader>
-        </corsrule>
-    </corsconfiguration>
+    <?xml version="1.0" encoding="UTF-8"?>
+    <CORSConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
+        <CORSRule>
+            <AllowedOrigin>*</AllowedOrigin>
+            <AllowedMethod>GET</AllowedMethod>
+            <MaxAgeSeconds>3000</MaxAgeSeconds>
+            <AllowedHeader>Authorization</AllowedHeader>
+        </CORSRule>
+    </CORSConfiguration>
 
 
 I won't bother to explain this, since there are plenty of explanations on the web that you can Google for. The tricky part is knowing you need to add CORS in the first place.
