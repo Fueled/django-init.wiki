@@ -5,6 +5,8 @@
 - [Celery in Production][celery-in-production] by Dan Poirier (Sep, 2014)
 - [Gotacha with Celery and scheduled tasks][celery-and-scheduled-tasks] (April, 2013)
   - [further clarification][celery-eta-broker-transport-options] (May, 2017)
+  - https://github.com/celery/celery/issues/2481 (Feb 3, 2015)
+  - https://stackoverflow.com/a/41303598
 
 [balthazar-best-practises]: https://blog.balthazar-rouberol.com/celery-best-practices
 [realpython-step-by-step]: https://realpython.com/blog/python/asynchronous-tasks-with-django-and-celery/
