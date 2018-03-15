@@ -1,8 +1,9 @@
 List of publically available and actively maintained django projects:
 
-- https://github.com/rtfd/readthedocs.org
-- https://github.com/taigaio/taiga-back
-- https://github.com/mozilla/zamboni
-- https://github.com/mozilla/addons-server
-- https://github.com/mozilla/foundation.mozilla.org
-- https://github.com/djangopackages/djangopackages
+1. https://github.com/rtfd/readthedocs.org
+1. https://github.com/taigaio/taiga-back
+1. https://github.com/mozilla/zamboni
+1. https://github.com/mozilla/addons-server
+1. https://github.com/mozilla/foundation.mozilla.org
+1. https://github.com/djangopackages/djangopackages
+1. https://github.com/mozilla/kuma
