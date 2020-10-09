@@ -170,13 +170,15 @@ Go to your S3 bucket properties, and under "Permissions", click on "Add CORS Con
     <?xml version="1.0" encoding="UTF-8"?>
     <CORSConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
         <CORSRule>
-            <AllowedOrigin>*</AllowedOrigin>
+            <AllowedOrigin>https://*.fueled.engineering</AllowedOrigin>
             <AllowedMethod>GET</AllowedMethod>
             <MaxAgeSeconds>3000</MaxAgeSeconds>
             <AllowedHeader>Authorization</AllowedHeader>
         </CORSRule>
     </CORSConfiguration>
 
+
+**MaxAgeSeconds**: In sec, the browser will cache this CORS rule locally for itself.
 
 I won't bother to explain this, since there are plenty of explanations on the web that you can Google for. The tricky part is knowing you need to add CORS in the first place.
 
