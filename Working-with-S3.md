@@ -27,6 +27,7 @@ What we'll do is set up a separate AWS user, with the necessary permissions to r
 * Add a bucket policy that looks like this, but change "BUCKET-NAME" to the bucket name, and "USER-ARN" to your new user's ARN. The first statement makes the contents publicly readable (so you can serve the files on the web), and the second grants full access to the bucket and its contents to the specified user::
 
         {
+            "Version": "2012-10-17",
             "Statement": [
                 {
                   "Sid":"PublicReadForGetBucketObjects",
